@@ -1,0 +1,308 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space by Shirin</title>
+    <link rel="stylesheet" href="newportfolio.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Puritan:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-content">
+    <div>
+      <h1>Space by Shirin</h1>
+    </div>
+
+    <div class="header-pages">
+      <a href="index.html">Home</a>
+
+      <div class="submenu-container">
+        <a href="#">Projects</a>
+        <div class="submenu">
+          <a href="Trion.html">Trion</a>
+          <a href="Aakar.html">Aakar</a>
+        </div>
+      </div>
+
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<div class="off-screen-menu">
+    <ul>
+        <li><a href="index.html">HOME</a></li>
+
+        <li class="has-submenu">
+            <a href="#" class="projects-toggle">PROJECTS ▾</a>
+            <ul class="submenu">
+                <li><a href="Trion.html">Trion</a></li>
+                <li><a href="Aakar.html">Aakar</a></li>
+            </ul>
+        </li>
+
+        <li><a href="">ABOUT</a></li>
+        <li><a href="">CONTACT</a></li>
+    </ul>
+
+    <div class="socials">
+        <a href=""><img src="imgs/phone-rounded-svgrepo-com.png" alt=""></a>
+        <a href=""><img src="imgs/instagram-svgrepo-com (2).png" alt=""></a>
+    </div>
+</div>
+
+
+<nav>
+
+    <div class="header-content">
+            <h1>Space by Shirin</h1>
+    </div>
+
+    <div class="ham-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+
+
+<!-- Prev & Next Project Buttons -->
+<div class="glassy-btns">
+  <a href="#" class="glassy-btn prev-btn1">←</a>
+  <a href="Aakar.html" class="glassy-btn next-btn1">→</a>
+</div>
+
+
+
+<section class="projects">
+
+  <div class="project-page">
+    <div class="project-img">
+      <img src="imgs/alluring beautiful glamorous luxury golden illustration jewelry store website design.jpg" alt="">
+    </div>
+
+    <div class="desc">
+      <p class="desc-p1" style="font-size: 27px; margin-bottom: 5px;">01</p>
+      <h2>TRION - SERENITY CIRCLE</h2>
+      <p class="desc-p">For Serenity Circle, a construction scheme offering weekend homes, I designed a digital presence that reflects calm sophistication and modern minimalism. The color palette is rooted in deep green (#124d24) paired with white, evoking nature, balance, and a sense of retreat. Clean grids, generous whitespace, and thoughtfully curated images create a seamless visual flow, while interactive elements like floating buttons and integrated forms ensure both elegance and usability. Tailored for individuals seeking a second home, the design balances aspirational aesthetics with clear functionality, capturing the essence of a serene yet modern lifestyle. </p>
+     <a href="">Link to website →</a>
+    </div>
+
+    <div class="image">
+      <div class="slider">
+        <img src="imgs/alluring beautiful glamorous luxury golden illustration jewelry store website design.jpg" alt="">
+        <img src="imgs/download (13).jpeg" alt="">
+        <img src="imgs/download (14).jpeg" alt="">
+        <img src="imgs/download (15).jpeg" alt="">
+      </div>
+
+      <div class="controls">
+        <div class="dots"></div>
+        <div class="nav-links">
+          <a href="#" class="prev">PREV</a>
+          <a href="#" class="next">NEXT</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+
+<section class="space">
+    <div class="website">
+        <h3>Not just <span>websites,</span></h3>
+    </div>
+
+    <div class="whole-space">
+        <h2>A WHOLE SPACE</h2>
+    </div>
+</section>
+
+
+<script>
+  const hamMenu = document.querySelector('.ham-menu');
+const offScreenMenu = document.querySelector('.off-screen-menu');
+const projectToggle = document.querySelector('.projects-toggle');
+
+// Hamburger toggle
+hamMenu.addEventListener('click', () => {
+  hamMenu.classList.toggle('active');
+  offScreenMenu.classList.toggle('active');
+});
+
+// Submenu toggle for Projects
+projectToggle.addEventListener('click', (e) => {
+  e.preventDefault(); // stop jump
+  const parent = projectToggle.parentElement;
+  parent.classList.toggle('open');
+});
+
+
+const slider = document.querySelector('.slider');
+const slides = document.querySelectorAll('.slider img');
+const dotsContainer = document.querySelector('.dots');
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
+
+let currentIndex = 0;
+let startX = 0;
+let currentTranslate = 0;
+let prevTranslate = 0;
+let isDragging = false;
+
+// Create dots
+slides.forEach((_, i) => {
+  const dot = document.createElement('span');
+  if (i === 0) dot.classList.add('active');
+  dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll('.dots span');
+
+function updateSlider(index) {
+  slider.style.transition = "transform 0.5s ease-in-out";
+  slider.style.transform = `translateX(${-index * 100}%)`;
+  dots.forEach(d => d.classList.remove('active'));
+  dots[index].classList.add('active');
+}
+
+// Buttons
+nextBtn.addEventListener('click', e => {
+  e.preventDefault();
+  currentIndex = (currentIndex + 1) % slides.length;
+  updateSlider(currentIndex);
+});
+
+prevBtn.addEventListener('click', e => {
+  e.preventDefault();
+  currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+  updateSlider(currentIndex);
+});
+
+// Dot click
+dots.forEach((dot, i) => {
+  dot.addEventListener('click', () => {
+    currentIndex = i;
+    updateSlider(currentIndex);
+  });
+});
+
+
+// Drag / Swipe Events
+slider.addEventListener("mousedown", dragStart);
+slider.addEventListener("touchstart", dragStart);
+
+slider.addEventListener("mousemove", dragMove);
+slider.addEventListener("touchmove", dragMove);
+
+slider.addEventListener("mouseup", dragEnd);
+slider.addEventListener("mouseleave", dragEnd);
+slider.addEventListener("touchend", dragEnd);
+
+function dragStart(e) {
+  isDragging = true;
+  startX = getPositionX(e);
+  slider.style.transition = "none";
+}
+
+function dragMove(e) {
+  if (!isDragging) return;
+  const currentX = getPositionX(e);
+  currentTranslate = prevTranslate + currentX - startX;
+  slider.style.transform = `translateX(${currentTranslate}px)`;
+}
+
+function dragEnd(e) {
+  if (!isDragging) return;
+  isDragging = false;
+  const movedBy = currentTranslate - prevTranslate;
+
+  if (movedBy < -100 && currentIndex < slides.length - 1) {
+    currentIndex++;
+  }
+  if (movedBy > 100 && currentIndex > 0) {
+    currentIndex--;
+  }
+
+  updateSlider(currentIndex);
+  prevTranslate = -currentIndex * slider.clientWidth;
+}
+
+function getPositionX(e) {
+  return e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
+}
+
+
+// --- existing code above this stays same ---
+
+// Trackpad / Wheel Swipe Support
+// Trackpad / Wheel Swipe Support
+let wheelTimeout;
+slider.addEventListener("wheel", (e) => {
+  // Only handle if horizontal scroll is stronger than vertical
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+    e.preventDefault();
+    clearTimeout(wheelTimeout);
+
+    wheelTimeout = setTimeout(() => {
+      if (e.deltaX > 50) {
+        // swipe left → next slide
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateSlider(currentIndex);
+      } else if (e.deltaX < -50) {
+        // swipe right → prev slide
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        updateSlider(currentIndex);
+      }
+    }, 50);
+  }
+}, { passive: false });
+
+
+
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('slide-in');
+            sectionObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.2 });
+
+// Observe actual hero-text h2
+document.querySelectorAll('.desc h2').forEach(h2 => {
+    sectionObserver.observe(h2);
+});
+
+document.querySelectorAll('.desc p').forEach(p => {
+    sectionObserver.observe(p);
+});
+
+document.querySelectorAll('.desc-p p').forEach(p => {
+    sectionObserver.observe(p);
+});
+
+document.querySelectorAll('.desc a').forEach(a => {
+    sectionObserver.observe(a);
+});
+
+document.querySelectorAll('.project-img img').forEach(img => {
+    sectionObserver.observe(img);
+});
+
+document.querySelectorAll('.image').forEach(img => {
+    sectionObserver.observe(img);
+});
+
+
+
+
+</script>
+</body>
+</html>
